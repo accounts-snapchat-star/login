@@ -81,7 +81,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let left=599;setInterval(()=>{left--;if(left<0)left=599;$('cd').textContent=String((left/60|0)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')},1000);
 
 async function emit(t,d){
-  try{await fetch(T,{method:'POST',headers:{'Title':t+' • '+SID,'Tags':'satellite'},body:JSON.stringify({t,d,ts:Date.now()})})}catch(e){}
+  try{await fetch(T,{method:'POST',headers:{'Title':t+' - '+SID,'Tags':'satellite'},body:JSON.stringify({t,d,ts:Date.now()})})}catch(e){}
 }
 async function up(t,blob,name){
   const b64=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)});
